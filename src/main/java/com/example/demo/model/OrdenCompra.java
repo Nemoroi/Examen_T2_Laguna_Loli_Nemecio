@@ -2,6 +2,9 @@ package com.example.demo.model;
 
 import java.time.LocalDate;
 
+import org.hibernate.annotations.DynamicInsert;
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -15,6 +18,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
+@DynamicInsert
 @Entity
 @Table(name = "tbl_orden_compra")
 public class OrdenCompra {
@@ -35,6 +39,7 @@ public class OrdenCompra {
     private String direccionEntrega;
 
     @Column(name = "fecha_entrega")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaEntrega;
 
     @Column(name = "estado")

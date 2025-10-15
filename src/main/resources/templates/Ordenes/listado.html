@@ -45,11 +45,7 @@
 							<td th:text="${orden.proveedor.rubro.denominacion}"></td>
                             <td th:text="${orden.proveedor.paginaWeb}"></td>
                             <td th:text="${#numbers.formatDecimal(orden.monto, 1, 'COMMA', 2, 'POINT')}"></td>
-							<td th:text="${orden.estado == 'C' ? 'Completado' 
-							              : (orden.estado == 'P' ? 'Pendiente' 
-							              : (orden.estado == 'A' ? 'Anulado' : 'Desconocido'))}">
-							</td>
-
+							<td th:text="${orden.estado == 'C' ? 'Completado' : (orden.estado == 'P' ? 'Pendiente' : (orden.estado == 'A' ? 'Anulado' : ''))}"></td>
                             <td class="text-center align-middle">
 								<a th:href="@{/orden/edicion/{id}(id=${orden.nroOrden})}" class="btn btn-outline-secondary" title="Editar">
 								    <i class="fa-regular fa-pen-to-square"></i>
@@ -62,5 +58,6 @@
             </div>
         </div>
     </div>
+	<th:block th:utext="${toast}"></th:block>
 </body>
 </html>

@@ -17,7 +17,7 @@
 				<h1 class="card-title text-center">Orden de compra edición</h1>
 				<div class="row d-flex justify-content-center">
 					<div class="col-md-6">
-						<form class="row g-2" th:object="${orden}" th:action="@{/orden/guardar}" method="post" novalidate>
+						<form class="row g-2" th:object="${orden}" th:action="@{/orden/actualizar}" method="post" novalidate>
 						    <input type="hidden" th:field="*{nroOrden}" />
 
 							<div class="col-md-6 position-relative">
@@ -36,26 +36,26 @@
 							</div>
 							<div class="col-md-12 position-relative">
 								<label for="direccionEntrega">Dirección de entrega</label>
-								<input type="text" class="form-control" placeholder="Ingrese una dirección de entrega"
+								<input type="text" class="form-control" th:field="*{direccionEntrega}" placeholder="Ingrese una dirección de entrega"
 									required>
 							</div>
 							<div class="col-md-6 position-relative">
 								<label for="fechaEntrega">Fecha de entrega</label>
-								<input type="date" class="form-control" required>
+								<input type="date" th:field="*{fechaEntrega}" class="form-control" required>
 							</div>
 							<div class="col-md-6 position-relative">
 								<label for="estado">Estado</label>
-								<select class="form-select" required>
-									<option value="">--Seleccione--</option>
-									<option value="P">Pendiente</option>
-									<option value="C">Completado</option>
-									<option value="A">Anulado</option>
+								<select th:field="*{estado}" class="form-select" required>
+								    <option value="">--Seleccione--</option>
+								    <option value="P">Pendiente</option>
+								    <option value="C">Completado</option>
+								    <option value="A">Anulado</option>
 								</select>
 							</div>
 							<div class="col-md-12 d-flex justify-content-between">
 								<!-- Botón Regresar -->
-								<a href="#" class="btn btn-outline-dark">
-									<i class="fa-solid fa-reply"></i> Regresar
+								<a th:href="@{/orden/listar}" class="btn btn-outline-dark">
+								    <i class="fa-solid fa-reply"></i> Regresar
 								</a>
 								<!-- Botón Registrar -->
 								<button type="submit" class="btn btn-primary" name="action" value="registrar">
